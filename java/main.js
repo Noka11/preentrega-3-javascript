@@ -46,7 +46,7 @@ function calcularPorcentajeDescuento(subTotal, esPrimerCliente, montoMinimo) {
 }
 // ---------- 5. CÁLCULOS ----------
 const porcentajeDescuento = calcularPorcentajeDescuento(subTotal, primerCliente, montoMinimo);
-const calcularMontoDescuento = (subTotal, pocrcentajeDescuento) => subTotal * porcentajeDescuento;
+const calcularMontoDescuento = (subTotal, porcentaje) => subTotal * porcentaje;
 const montoDescuento = calcularMontoDescuento(subTotal, porcentajeDescuento);
 const total = subTotal - montoDescuento;
 // ---------- 6. MENSAJE: explica qué descuento se aplicó (if / else if / else) ----------
@@ -63,12 +63,15 @@ if (primerCliente && subTotal > montoMinimo) {
 }
 
 // ---------- 7. RESUMEN FINAL ----------
-const resumen = `RESUMEN DE TU COMPRA
-Productos: ${cantidadProductos}
+function mostrarResumen(cantidad, subTotal, detalle, montoDescuento, total) {
+    const resumen = `RESUMEN DE TU COMPRA
+Productos: ${cantidad}
 Subtotal: $${subTotal.toFixed(2)}
-${detalleDescuento}
+${detalle}
 Descuento: -$${montoDescuento.toFixed(2)}
 Total a pagar: $${total.toFixed(2)}`;
 
-console.log(resumen);
-alert(resumen);
+    console.log(resumen);
+    alert(resumen);
+}
+mostrarResumen(cantidadProductos, subTotal, detalleDescuento, montoDescuento, total);

@@ -32,19 +32,23 @@ for (let i = 1; i <= cantidadProductos; i++) {
 }
 
 // ---------- 4. DESCUENTOS (después del bucle, ya conocemos el subtotal) ----------
-let porcentajeDescuento = 0;
+function calcularPorcentajeDescuento(subTotal, esPrimerCliente, montoMinimo) {
+    let porcentaje = 0;
 
-if (primerCliente) {
-    porcentajeDescuento += 0.10;
-}
-if (subTotal > montoMinimo) {
-    porcentajeDescuento += 0.05;
-}
+    if (esPrimerCliente) {
+        porcentaje += 0.10; // 10% de descuento por ser primer cliente
+    }
+    if (subTotal > montoMinimo) {
+        porcentaje += 0.05; // 5% de descuento por compra mayor a montoMinimo
+    }
 
+    return porcentaje;
+}
 // ---------- 5. CÁLCULOS ----------
-const montoDescuento = subTotal * porcentajeDescuento;
+const porcentajeDescuento = calcularPorcentajeDescuento(subTotal, primerCliente, montoMinimo);
+const calcularMontoDescuento = (subTotal, pocrcentajeDescuento) => subTotal * porcentajeDescuento;
+const montoDescuento = calcularMontoDescuento(subTotal, porcentajeDescuento);
 const total = subTotal - montoDescuento;
-
 // ---------- 6. MENSAJE: explica qué descuento se aplicó (if / else if / else) ----------
 let detalleDescuento;
 
